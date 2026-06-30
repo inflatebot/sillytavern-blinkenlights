@@ -301,11 +301,20 @@ function injectTray() {
         </div>
     `;
 
-    const qrContainer = $('#qr_container');
-    if (qrContainer.length) {
-        qrContainer.before(html);
+    // Try to inject directly above the Quick Replies bar in the main input area.
+    const qrBar = $('#qr--bar');
+    if (qrBar.length) {
+        qrBar.before(html);
+        return;
+    }
+
+    const sendForm = $('#send_form');
+    if (sendForm.length && sendForm.children().length) {
+        sendForm.children().first().before(html);
+    } else if (sendForm.length) {
+        sendForm.append(html);
     } else {
-        $('#send_form').before(html);
+        console.warn('[Blinkenlights] Could not find #qr--bar or #send_form to inject tray');
     }
 }
 
